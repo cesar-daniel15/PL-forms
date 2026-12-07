@@ -1,16 +1,13 @@
+// Carrega a lista de países a partir de loc.json e preenche o campo "País"
 fetch("loc.json")
   .then(response => response.json())
   .then(data => {
     let countryList = document.getElementById("loc");
-    console.log(countryList);
     data.forEach(country => {
       let option = document.createElement("option");
       option.text = country.name;
-      option.value = country.iso_code;
+      option.value = country["alpha-2"];
       countryList.add(option);
     });
   })
-  .catch(error => console.error("Error:", error));  
-  
-
-  
+  .catch(error => console.error("Erro ao carregar a lista de países:", error));

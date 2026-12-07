@@ -1,22 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Responsive Form</title>
+    <!-- Metatags para mitigar problemas de cache do GitHub Pages -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Formulário Responsivo</title>
     <script type="text/javascript" src="loadloc.js" defer></script>
 </head>
 <body>
 
-<header>Using CSS to style an HTML Form</header>
+<header>A usar CSS para estilizar um formulário HTML</header>
 <article>
 <div>
   <form id="myform" action="">
-    <!-- TODO TODO TODO -->
 
-    <!-- List of Countries -->
-    <select id="loc" name="country1">
-    </select>
+    <!-- ==================== Informações Pessoais ==================== -->
+    <fieldset>
+      <legend>Informações Pessoais</legend>
+
+      <label for="titulo">Título <span class="opcional">(opcional)</span></label>
+      <select id="titulo" name="titulo">
+        <option value="sr">Sr.</option>
+        <option value="sra">Sra.</option>
+        <option value="srta">Srta.</option>
+        <option value="dr">Dr.</option>
+        <option value="dra">Dra.</option>
+      </select>
+
+      <label for="primeiro-nome">Primeiro nome</label>
+      <input type="text" id="primeiro-nome" name="primeiro-nome"
+             placeholder="O seu primeiro nome aqui"
+             required autocomplete="given-name">
+
+      <label for="apelido">Apelido</label>
+      <input type="text" id="apelido" name="apelido"
+             placeholder="O seu apelido aqui"
+             required autocomplete="family-name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email"
+             placeholder="oseuemail@servidor.com"
+             required autocomplete="email">
+    </fieldset>
+
+    <!-- ==================== Morada ==================== -->
+    <fieldset>
+      <legend>Morada</legend>
+
+      <label for="rua">Rua</label>
+      <input type="text" id="rua" name="rua"
+             placeholder="Rua, número, apartamento"
+             required autocomplete="street-address">
+
+      <label for="cidade">Cidade</label>
+      <input type="text" id="cidade" name="cidade"
+             placeholder="Cidade"
+             required autocomplete="address-level2">
+
+      <label for="codigo-postal">Código postal</label>
+      <input type="text" id="codigo-postal" name="codigo-postal"
+             placeholder="0000-000"
+             required pattern="\d{4}-\d{3}"
+             title="Formato: DDDD-DDD (ex.: 1000-001)"
+             autocomplete="postal-code">
+
+      <!-- Lista de países (carregada dinamicamente por loadloc.js) -->
+      <label for="loc">País</label>
+      <select id="loc" name="pais" required>
+        <option value="" disabled selected>Selecione o país</option>
+      </select>
+    </fieldset>
+
+    <!-- ==================== Detalhes de Pagamento ==================== -->
+    <fieldset>
+      <legend>Detalhes de pagamento</legend>
+
+      <fieldset>
+        <legend>Cartão de crédito</legend>
+
+        <label>
+          <input type="radio" name="tipo-cartao" value="visa" required> Visa
+        </label>
+        <label>
+          <input type="radio" name="tipo-cartao" value="mastercard" required> Mastercard
+        </label>
+        <label>
+          <input type="radio" name="tipo-cartao" value="sas" required> SAS
+        </label>
+      </fieldset>
+
+      <label for="numero-cartao">Número do cartão</label>
+      <input type="text" id="numero-cartao" name="numero-cartao"
+             placeholder="Número do cartão"
+             required pattern="\d{13,19}"
+             title="De 13 a 19 dígitos"
+             inputmode="numeric" autocomplete="cc-number">
+
+      <label for="validade">Data de validade</label>
+      <input type="month" id="validade" name="validade"
+             required autocomplete="cc-exp">
+    </fieldset>
+
+    <!-- ==================== Termos e Condições ==================== -->
+    <fieldset>
+      <legend>Termos e Condições</legend>
+
+      <label class="checkbox">
+        <input type="checkbox" id="termos" name="termos" required>
+        Aceito os termos e condições
+      </label>
+
+      <input type="submit" value="Submeter os meus dados">
+    </fieldset>
 
   </form>
 </div>
