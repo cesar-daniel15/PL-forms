@@ -172,3 +172,47 @@ input[type="submit"]:focus {
         font-size: 1.2em;
     }
 }
+
+/* =========================================================
+   Validação do formulário (Parte 3)
+   ========================================================= */
+
+/* Mensagens de erro apresentadas junto de cada campo */
+.mensagem-erro {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 0.3em;
+}
+
+.mensagem-erro[hidden] {
+    display: none;
+}
+
+/* Estados dos campos após validação (JavaScript) */
+.campo-invalido,
+.campo-invalido:focus {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.campo-valido,
+.campo-valido:focus {
+    border-color: #16a34a;
+}
+
+/* Mensagem de sucesso após submissão válida */
+.mensagem-sucesso {
+    display: block;
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #16a34a;
+    border-radius: 8px;
+    padding: 0.8em;
+    margin-top: 1em;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+}
+
